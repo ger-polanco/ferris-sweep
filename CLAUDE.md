@@ -43,7 +43,9 @@ Chords this keymap must make comfortable:
 - **NAV comments disagree with the code.** The comment says row 2 starts with Caps and row 3 with Insert. The code has the arrows and then Caps on row 2, and `Del` on row 3.
 - **Mac:** `GUI` is Cmd there and `Ctrl` stays Ctrl. The `COPY`/`PASTE`/`UNDO` macros on `NAV` send Ctrl, which is wrong on macOS.
 
-A full review of the layers against the setup above, and the Mac side, is planned as its own piece of work. Don't do it in passing.
+### How the review happens
+
+The review waits for real use. The plan: get used to the setup on the 85% board, then switch to the Sweep **as-is** and note each friction as it happens in `FRICTION.md` (create it on the first entry). The review works through that log, deciding per issue whether the keymap or the setup should change. Don't start a review, or "fix" the gaps above, before there's a log to work from. The Mac side comes after.
 
 ## Build and flash
 
