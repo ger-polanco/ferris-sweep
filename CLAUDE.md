@@ -30,18 +30,22 @@ Chords this keymap must make comfortable:
 
 ## The keymap today
 
-- QMK, `LAYOUT_split_3x5_2`, four layers: `BASE`, `NUM`, `SYM`, `NAV`.
+- QMK, `LAYOUT_split_3x5_2`, five layers: `BASE`, `NUM`, `SYM`, `NAV`, and `FUN`, which turns on while `NUM` and `NAV` are held together (both left thumbs).
 - Home-row mods, in the order GUI/Alt/Ctrl/Shift from the outside in: `A S D F` and `; L K J`.
-- Thumbs: `Tab`/`NUM`, `Space`/`NAV`, `Backspace`, `Enter`/`SYM`.
-- No combos, tap dance or key overrides yet (`rules.mk`).
+- Thumbs: `Tab`/`NUM`, `Space`/`NAV`, `Backspace`, `Enter`/`SYM`. `Backspace` is never a layer key, because it's held to repeat. On every layer it's the inner thumb of the hand not holding the layer.
+- Rules from the first review pass (2026-12-07):
+  - A layer is held with one thumb. That hand's home row gives the modifiers, and the other hand gives the keys.
+  - Unused keys are `XXXXXXX`, never transparent.
+  - Shift does nothing on symbol keys (key overrides on `NUM` and `SYM`, only when Shift is the sole modifier). The exceptions are `` ` ``→`~` and `'`→`"`, and the digits, because `Super`/`Alt`+`Shift`+digit must reach the OS. Shift+digit therefore types the US number-row symbols, and `^` is Shift+`6`.
+  - Arithmetic (`* = % + - .`) is only on `NUM`.
+  - `Esc` stays a two-thumb chord on `NAV`, kept on purpose: it's almost always pressed alone.
+- `NAV` has media keys on the top row (Prev, Vol-, Vol+, Next, Play), `Del`, and `Mute`. Hyprland binds the volume keys but not yet Play/Next/Prev (dotfiles task).
+- `FUN` has F1–F12 where the digits are on `NUM`, so F*n* is on digit *n* (`F10`–`F12` on the inner column). The BIOS needs `Del` (on `NAV`), `F10` and `F11`.
+- No combos or tap dance (`rules.mk`).
 
-### Gaps noticed on a first read (not fixed yet)
+### Still open
 
-- **`Esc` is only on `NAV`** (right thumb). Vim and the vi-mode shell use it constantly.
-- **No `|` (pipe)** on any layer.
-- **No F-keys and no media keys.**
-- **The board doesn't run this `keymap.c`.** Checked 2026-12-07: on NAV, the code's `Del` (row 3) is `Insert` on the board and the code's `Caps` (row 2) is `Del`. See `FRICTION.md`.
-- **Mac:** `GUI` is Cmd there and `Ctrl` stays Ctrl. The `COPY`/`PASTE`/`UNDO` macros on `NAV` send Ctrl, which is wrong on macOS.
+- **Mac:** `GUI` is Cmd there and `Ctrl` stays Ctrl. To be reviewed after daily use on Linux.
 
 ### How the review happens
 

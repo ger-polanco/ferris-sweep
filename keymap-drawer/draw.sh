@@ -14,11 +14,15 @@ qmk c2json -q -kb ferris/sweep -km geri ../keymap.c -o "$tmp/keymap.json"
 
 # keymap-drawer only recognises LT() with a layer number, not the enum name.
 # Keep in step with the layers enum in keymap.c.
-jq '.layers |= map(map(sub("_NUM"; "1") | sub("_SYM"; "2") | sub("_NAV"; "3")))' \
+jq '.layers |= map(map(sub("_NUM"; "1") | sub("_SYM"; "2") | sub("_NAV"; "3") | sub("_FUN"; "4")))' \
     "$tmp/keymap.json" >"$tmp/keymap-numbered.json"
 
 keymap -c config.yaml parse -q "$tmp/keymap-numbered.json" -c 10 \
-    -l BASE NUM SYM NAV -o "$tmp/keymap.yaml"
+    -l BASE NUM SYM NAV FUN -o "$tmp/keymap.yaml"
+
+# FUN is a tri-layer (NUM + NAV); fun.py folds it into NUM as corner labels.
+# Run with keymap-drawer's own Python, which has PyYAML.
+"$(dirname "$(readlink -f "$(command -v keymap)")")/python" -I fun.py "$tmp/keymap.yaml"
 
 keymap -c config.yaml draw \
     -j "$QMK_HOME/keyboards/ferris/sweep/keyboard.json" \

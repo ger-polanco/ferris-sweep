@@ -15,6 +15,7 @@ draw_config:
     text.label { fill: #fabd2f; stroke: #282828; font-size: 16px; }
     text.hold { fill: #8ec07c; }
     text.trans { fill: #665c54; }
+    text.br { fill: #d3869b; } /* F-keys folded into NUM (fun.py) */
 
 parse_config:
   trans_legend: { t: "▽", type: trans }
@@ -40,6 +41,9 @@ parse_config:
     RCTL_T(KC_K): { t: K, h: Ctrl }
     RALT_T(KC_L): { t: L, h: Alt }
     RGUI_T(KC_SCLN): { t: ;, h: Super }
+    # The two keys where Shift is left to the OS
+    KC_GRV: { t: "`", s: "~" }
+    KC_QUOT: { t: "'", s: '"' }
   # Setting this map replaces keymap-drawer's default, so the symbols this
   # keymap uses are repeated here.
   qmk_keycode_map:
@@ -90,6 +94,13 @@ parse_config:
     DOWN: ↓
     UP: ↑
     RGHT: →
+    # Media
+    MPRV: Prev
+    MNXT: Next
+    MPLY: Play
+    VOLD: Vol-
+    VOLU: Vol+
+    MUTE: Mute
     # Modifiers, named as in the setup (Super owns Hyprland, Alt owns tmux)
     LGUI: Super
     RGUI: Super
