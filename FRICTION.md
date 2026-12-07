@@ -62,3 +62,13 @@ are in `CLAUDE.md` under "The keymap today".
 - **The `Super+/` popup is too small to read** with five layers in the image.
   **Resolved:** the image folds FUN into NUM (each F-key as a purple corner
   label on its NUM key), so it's back to four layers in a 2×2 grid.
+
+## 2026-12-07: daily use
+
+- **Enter by accident sends half-written messages.** SYM is held on the Enter
+  thumb key (`SYM_ENT`), and reaching for SYM sometimes sends Enter instead.
+  In Claude Code that submits the message mid-sentence: four times in one
+  session, three of them right at a symbol (`[(`, `( @`, `` @` ``). Not known
+  yet whether it's habit (still getting used to the layout) or the hold
+  timing (tap released within the tapping term); watch whether it keeps
+  happening.
