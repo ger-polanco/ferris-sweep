@@ -40,12 +40,20 @@ Chords this keymap must make comfortable:
 - **`Esc` is only on `NAV`** (right thumb). Vim and the vi-mode shell use it constantly.
 - **No `|` (pipe)** on any layer.
 - **No F-keys and no media keys.**
-- **NAV comments disagree with the code.** The comment says row 2 starts with Caps and row 3 with Insert. The code has the arrows and then Caps on row 2, and `Del` on row 3.
+- **The board doesn't run this `keymap.c`.** Checked 2026-12-07: on NAV, the code's `Del` (row 3) is `Insert` on the board and the code's `Caps` (row 2) is `Del`. See `FRICTION.md`.
 - **Mac:** `GUI` is Cmd there and `Ctrl` stays Ctrl. The `COPY`/`PASTE`/`UNDO` macros on `NAV` send Ctrl, which is wrong on macOS.
 
 ### How the review happens
 
-The review waits for real use. The plan: get used to the setup on the 85% board, then switch to the Sweep **as-is** and note each friction as it happens in `FRICTION.md` (create it on the first entry). The review works through that log, deciding per issue whether the keymap or the setup should change. Don't start a review, or "fix" the gaps above, before there's a log to work from. The Mac side comes after.
+Frictions go into `FRICTION.md` as they happen; the review works through that log, deciding per issue whether the keymap or the setup should change.
+
+Changed on 2026-12-07: the first test with the keymap image (`keymap-drawer/`) already found structural problems, and the owner doesn't remember the old layout, so learning it as-is first would mean learning twice. The plan is now:
+
+1. **First review pass**, done together with the owner: fix the structural entries in `FRICTION.md`, keeping the principle of home-row mods on one hand and the keys on the other. Flash the result, so board, repo and image agree.
+2. **Daily use**, logging every new friction in `FRICTION.md`.
+3. **Later passes** work from the log. Usage questions (which symbols are reached for most, for example) wait for this real use.
+
+The Mac side comes after. Redraw the image with `keymap-drawer/draw.sh` after every keymap change.
 
 ## Build and flash
 
