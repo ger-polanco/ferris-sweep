@@ -15,7 +15,7 @@ Key layers, one modifier per owner, and `hjkl` means the same direction everywhe
 
 | Modifier | Owner | Most used keys (as of December 2026) |
 |---|---|---|
-| `Super` | Hyprland | `Enter` terminal, `\` Firefox, `M` Spotify, `D` Discord, `Q` close, `F` fullscreen, `O` flip columns/rows, `hjkl` focus, `Shift+hjkl` move window, `1–0` workspace, `Shift+1–0` send window, `N` dismiss notification, `S` screenshot. `Backspace` opens Firefox (added for the Sweep) |
+| `Super` | Hyprland | `Enter` terminal, `Backspace` Firefox, `Shift+Backspace` private Firefox, `M` Spotify, `D` Discord, `Q` close, `F` fullscreen, `O` flip columns/rows, `hjkl` focus, `Shift+hjkl` move window, `1–0` workspace, `Shift+1–0` send window, `N` dismiss notification, `S` screenshot |
 | `Alt` | tmux | `Enter` main session, `M` monitor, `F` project picker, `1–9` project slots, `Tab` slot list, `N` new window, `R` rename, `h`/`l` previous/next window, `Shift+h`/`Shift+l` move window, `Shift+1–9` window N, `G` lazygit, `V` copy mode, `Space` prefix |
 | `Space` (leader) | Neovim | `ff` files, `fs` text, `a`/`Tab`/`1–5` harpoon, `g*` git, `-` oil |
 | `Ctrl` | native | vim, the shell, fzf (`Ctrl-R`, `Ctrl-T`), `Ctrl+hjkl` between Neovim splits |
@@ -39,7 +39,7 @@ Chords this keymap must make comfortable:
   - Shift does nothing on symbol keys (key overrides on `NUM` and `SYM`, only when Shift is the sole modifier). The exceptions are `` ` ``→`~` and `'`→`"`, and the digits, because `Super`/`Alt`+`Shift`+digit must reach the OS. Shift+digit therefore types the US number-row symbols, and `^` is Shift+`6`.
   - Arithmetic (`* = % + - .`) is only on `NUM`.
   - `Esc` stays a two-thumb chord on `NAV`, kept on purpose: it's almost always pressed alone.
-- `NAV` has media keys on the top row (Prev, Vol-, Vol+, Next, Play), `Del`, and `Mute`. Hyprland binds the volume keys but not yet Play/Next/Prev (dotfiles task).
+- `NAV` has media keys on the top row (Prev, Vol-, Vol+, Next, Play), `Del`, and `Mute`. Hyprland binds all of them (Play/Next/Prev through `playerctl`).
 - `FUN` has F1–F12 where the digits are on `NUM`, so F*n* is on digit *n* (`F10`–`F12` on the inner column). The BIOS needs `Del` (on `NAV`), `F10` and `F11`.
 - No combos or tap dance (`rules.mk`).
 
