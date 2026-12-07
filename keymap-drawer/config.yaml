@@ -1,0 +1,101 @@
+# keymap-drawer config: gruvbox dark medium, FiraCode, and the key names used
+# in the setup (Super/Alt/Ctrl/Shift). Used by draw.sh.
+draw_config:
+  n_columns: 2 # layers in a 2x2 grid, so all four fit on one screen
+  append_colon_to_layer_header: false
+  svg_extra_style: |
+    svg.keymap {
+      font-family: "FiraCode Nerd Font", monospace;
+      fill: #ebdbb2;
+      background-color: #282828;
+    }
+    rect.key { fill: #3c3836; }
+    rect.key, rect.combo { stroke: #504945; }
+    rect.held, rect.combo.held { fill: #458588; }
+    text.label { fill: #fabd2f; stroke: #282828; font-size: 16px; }
+    text.hold { fill: #8ec07c; }
+    text.trans { fill: #665c54; }
+
+parse_config:
+  trans_legend: { t: "▽", type: trans }
+  modifier_fn_map:
+    left_ctrl: Ctrl
+    right_ctrl: Ctrl
+    left_shift: Shift
+    right_shift: Shift
+    left_alt: Alt
+    right_alt: Alt
+    left_gui: Super
+    right_gui: Super
+    keycode_combiner: "{mods}+{key}"
+    mod_combiner: "{mod_1}+{mod_2}"
+  # Home-row mods: qmk_keycode_map below doesn't apply to the hold side of
+  # mod-taps, so they are named here.
+  raw_binding_map:
+    LGUI_T(KC_A): { t: A, h: Super }
+    LALT_T(KC_S): { t: S, h: Alt }
+    LCTL_T(KC_D): { t: D, h: Ctrl }
+    LSFT_T(KC_F): { t: F, h: Shift }
+    RSFT_T(KC_J): { t: J, h: Shift }
+    RCTL_T(KC_K): { t: K, h: Ctrl }
+    RALT_T(KC_L): { t: L, h: Alt }
+    RGUI_T(KC_SCLN): { t: ;, h: Super }
+  # Setting this map replaces keymap-drawer's default, so the symbols this
+  # keymap uses are repeated here.
+  qmk_keycode_map:
+    XXXXXXX: ""
+    "NO": ""
+    MINS: "-"
+    EQL: "="
+    LBRC: "["
+    RBRC: "]"
+    BSLS: \
+    SCLN: ;
+    QUOT: "'"
+    GRV: "`"
+    COMM: ","
+    DOT: .
+    SLSH: /
+    TILD: "~"
+    EXLM: "!"
+    AT: "@"
+    HASH: "#"
+    DLR: $
+    PERC: "%"
+    CIRC: ^
+    AMPR: "&"
+    ASTR: "*"
+    LPRN: (
+    RPRN: )
+    UNDS: _
+    PLUS: +
+    LCBR: "{"
+    RCBR: "}"
+    PIPE: "|"
+    LT: <
+    GT: ">"
+    # Named keys
+    TAB: Tab
+    SPC: Space
+    BSPC: Bksp
+    ENT: Enter
+    ESC: Esc
+    DEL: Del
+    CAPS: Caps
+    HOME: Home
+    END: End
+    PGUP: PgUp
+    PGDN: PgDn
+    LEFT: ←
+    DOWN: ↓
+    UP: ↑
+    RGHT: →
+    # Modifiers, named as in the setup (Super owns Hyprland, Alt owns tmux)
+    LGUI: Super
+    RGUI: Super
+    LALT: Alt
+    RALT: Alt
+    LCTL: Ctrl
+    RCTL: Ctrl
+    LSFT: Shift
+    RSFT: Shift
