@@ -14,7 +14,7 @@ qmk compile -kb ferris/sweep -km geri       # writes ferris_sweep_geri.uf2 in qm
 
 The controllers are Boardsource Bloks (RP2040; `CONVERT_TO = blok` in `rules.mk`), so flashing means copying the `.uf2` onto the bootloader's USB drive (`RPI-RP2`). Flash each half on its own, with the cable between the halves unplugged:
 
-1. Enter the bootloader: double-tap the reset button next to the controller, or plug in USB while holding the outer top key (`Q` left, `P` right).
+1. Enter the bootloader: double-tap the reset button next to the controller, or plug in USB while holding the outer top key (`Q` left, `P` right). Confirm the half is in the bootloader (its drive shows up): `lsblk -o NAME,LABEL,SIZE | grep RPI-RP2`
 2. Copy the firmware; the half restarts by itself when the copy finishes:
    ```sh
    sudo mount LABEL=RPI-RP2 /mnt
