@@ -53,6 +53,12 @@ are in `CLAUDE.md` under "The keymap today".
   `57436u`, `57435u`, `57428u`), but Hyprland has no bind for them, and Spotify
   on Wayland only reacts over MPRIS. Setup change: binds in `keybinds.lua`
   (for example with `playerctl`).
+  **Resolved:** bound to `playerctl` in dotfiles.
+- **Ctrl+C by accident.** Rolling `d`→`c` fast (`D` is the home-row Ctrl, `C`
+  is right below it) sends Ctrl+C, which clears the message in Claude Code.
+  Claude Code can't rebind Ctrl+C (hardcoded).
+  **Resolved:** `CHORDAL_HOLD` in `config.h` enforces opposite hands: a
+  home-row mod plus a key on the same hand, within the tapping term, is a tap.
 - **The `Super+/` popup is too small to read** with five layers in the image.
   **Resolved:** the image folds FUN into NUM (each F-key as a purple corner
   label on its NUM key), so it's back to four layers in a 2×2 grid.

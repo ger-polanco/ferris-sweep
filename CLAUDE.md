@@ -31,7 +31,7 @@ Chords this keymap must make comfortable:
 ## The keymap today
 
 - QMK, `LAYOUT_split_3x5_2`, five layers: `BASE`, `NUM`, `SYM`, `NAV`, and `FUN`, which turns on while `NUM` and `NAV` are held together (both left thumbs).
-- Home-row mods, in the order GUI/Alt/Ctrl/Shift from the outside in: `A S D F` and `; L K J`.
+- Home-row mods, in the order GUI/Alt/Ctrl/Shift from the outside in: `A S D F` and `; L K J`. Opposite hands is enforced (`CHORDAL_HOLD`): a mod plus a same-hand key within the 200 ms tapping term types both letters. Same-hand mods still stack, and a mod held longer works with either hand.
 - Thumbs: `Tab`/`NUM`, `Space`/`NAV`, `Backspace`, `Enter`/`SYM`. `Backspace` is never a layer key, because it's held to repeat. On every layer it's the inner thumb of the hand not holding the layer.
 - Rules from the first review pass (2026-12-07):
   - A layer is held with one thumb. That hand's home row gives the modifiers, and the other hand gives the keys.
