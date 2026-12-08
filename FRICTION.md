@@ -72,3 +72,17 @@ are in `CLAUDE.md` under "The keymap today".
   yet whether it's habit (still getting used to the layout) or the hold
   timing (tap released within the tapping term); watch whether it keeps
   happening.
+
+## 2026-12-08: daily use
+
+- **Home-row mods misfire in both directions.**
+  - *Unwanted mod:* typing `sh` (in "should", for example) often sends
+    Alt+`h`, which tmux binds (previous window).
+  - *Missing mod:* `f` held for Shift+`i` (to type `I`) often types `fi`
+    instead. It happens with Shift on `F` in general, not only with `i`.
+
+  Probably the hold timing: `S` and `F` are on the left hand and `h`/`i` on the
+  right, so `CHORDAL_HOLD` doesn't apply, and `PERMISSIVE_HOLD` decides. With
+  it, a roll where `h` is released while `s` is still down counts as a hold
+  (Alt+`h`), and releasing `f` before `i` within the 200 ms tapping term
+  counts as a tap (`fi`). Not confirmed yet.
